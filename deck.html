@@ -52,7 +52,8 @@ ul.points li span{color:var(--ink-dim)}
 
 .cover{display:flex;flex-direction:column;align-items:center;text-align:center}
 .brand{font-family:var(--disp);font-weight:800;font-size:clamp(2.4rem,7vw,5rem);letter-spacing:-.03em;margin-bottom:16px;display:inline-flex;align-items:center;gap:.28em}
-.brand .ai{color:var(--phos);text-shadow:var(--glow)}
+.brand .ai{color:transparent;background:linear-gradient(90deg,#a855f7,#4A8FC2);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:brandgrad 4s ease infinite}
+@keyframes brandgrad{50%{background-position:100%}}
 .brand-mark{color:var(--phos);text-shadow:var(--glow);font-size:.82em;animation:flick 4s infinite}
 .tld{color:var(--ink-dim);font-weight:600}
 @keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.3}98%{opacity:1}99%{opacity:.5}}
@@ -60,6 +61,17 @@ ul.points li span{color:var(--ink-dim)}
 .cover .sub{margin-top:18px;color:var(--ink-dim);font-size:clamp(.95rem,1.9vw,1.15rem);max-width:600px}
 .cover .meta{margin-top:42px;font-size:.85rem;color:var(--ink-dim);letter-spacing:.06em;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 .cover .meta b{color:var(--phos)}
+.cover-with-globe{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:42px;align-items:center;text-align:left}
+.cover-with-globe .cover-copy{min-width:0}
+.cover-with-globe .brand{justify-content:flex-start}
+.cover-with-globe .meta{justify-content:flex-start;margin-top:30px}
+.cover-with-globe .statcap{text-align:left}
+.cover-population{position:relative;display:grid;place-items:center;min-height:410px}
+.cover-population::before{content:"";position:absolute;width:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(59,169,255,.14),rgba(59,169,255,.035) 48%,transparent 70%);filter:blur(7px)}
+.cover-globe{position:relative;width:min(390px,34vw);height:min(390px,34vw);display:block;z-index:1;cursor:crosshair}
+.cover-globe-tag{position:absolute;z-index:2;bottom:18px;display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid var(--line);background:rgba(6,8,7,.82);color:var(--ink-dim);font-size:.68rem;letter-spacing:.05em;backdrop-filter:blur(8px)}
+.cover-globe-tag i{width:7px;height:7px;border-radius:50%;background:var(--phos);box-shadow:var(--glow);animation:flick 3s infinite}
+.cover-globe-tag b{color:var(--phos);font-variant-numeric:tabular-nums}
 
 .bigstat{margin:10px 0 2px}
 .bigstat .num{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,7.6vw,5.4rem);color:var(--phos);
@@ -82,6 +94,17 @@ ul.points li span{color:var(--ink-dim)}
 .rs-arr{font-family:var(--disp);font-weight:800;color:var(--phos);font-size:1.3rem;margin-top:2px}
 .rs-arr em{color:var(--ink-dim);font-style:normal;font-weight:400;font-size:.74rem;letter-spacing:.02em}
 
+.task-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.task-type{position:relative;min-height:270px;padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(59,169,255,.08),var(--bg-2) 48%);overflow:hidden}
+.task-type::after{content:"";position:absolute;inset:auto -30px -46px auto;width:120px;height:120px;border:1px solid var(--line-soft);border-radius:50%}
+.task-type .type{display:block;color:var(--phos);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.task-type h3{font-family:var(--disp);font-size:1.4rem;margin-bottom:22px}
+.task-preview{height:145px;border:1px solid var(--line-soft);background:rgba(6,8,7,.72);padding:15px;position:relative}
+.survey-preview{display:flex;flex-direction:column;justify-content:center;gap:13px}.survey-preview i{display:block;height:7px;width:var(--w);background:linear-gradient(90deg,var(--phos-deep),var(--phos));box-shadow:0 0 12px rgba(59,169,255,.22)}
+.chat-preview{display:flex;flex-direction:column;gap:10px}.chat-preview i{display:block;width:78%;height:25px;border:1px solid var(--line);background:rgba(59,169,255,.08);border-radius:8px}.chat-preview i:nth-child(even){align-self:flex-end;width:66%;background:rgba(138,208,255,.12)}
+.web-preview{padding:30px 13px 13px}.web-preview::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 10px 10px,var(--rose) 2px,transparent 3px),radial-gradient(circle at 20px 10px,var(--amber) 2px,transparent 3px),radial-gradient(circle at 30px 10px,var(--phos) 2px,transparent 3px)}.web-preview i{display:block;height:13px;margin-bottom:10px;background:rgba(59,169,255,.11)}.web-preview i:last-child{width:48%;height:24px;background:var(--phos-deep)}
+.app-preview{display:grid;place-items:center}.app-phone{width:65px;height:115px;padding:18px 8px 8px;border:1px solid var(--phos);border-radius:12px;display:flex;flex-direction:column;gap:8px;position:relative}.app-phone::before{content:"";position:absolute;top:6px;left:23px;width:18px;height:3px;border-radius:3px;background:var(--line)}.app-phone i{height:10px;background:rgba(59,169,255,.14)}.app-phone i:nth-child(2){height:30px}.app-phone i:last-child{background:var(--phos-deep)}
+
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:30px}
 .stats3>div{padding:26px 22px;border-right:1px solid var(--line-soft);text-align:center}
 .stats3>div:last-child{border-right:none}
@@ -100,6 +123,11 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
 
 .note{margin-top:24px;font-size:.82rem;color:var(--ink-dim);border-left:2px solid var(--phos);padding-left:12px}
 .todo{color:var(--amber);border-bottom:1px dashed rgba(255,181,71,.5)}
+
+/* demo */
+.demo-frame{width:min(920px,100%);aspect-ratio:16/9;margin:0 auto;border:1px solid var(--line);background:#000;box-shadow:0 0 38px rgba(59,169,255,.14);overflow:hidden}
+.demo-frame iframe{display:block;width:100%;height:100%;border:0}
+.demo-note{margin-top:12px;text-align:center;color:var(--ink-dim);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}.demo-note a{color:var(--phos)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:820px}
 .chip{font-size:.82rem;color:var(--ink-dim);border:1px solid var(--line-soft);background:rgba(59,169,255,.05);padding:6px 13px;border-radius:100px}
@@ -134,7 +162,7 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
 .contrib{margin-top:30px;text-align:center}
 .contrib-h{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:12px}
 .contrib-logos{justify-content:center;gap:7px}
-.contrib-logos .lg{height:23px;background:rgba(59,169,255,.06);border:1px solid var(--line-soft)}
+.contrib-logos .lg{height:23px;gap:5px;background:rgba(59,169,255,.06);border:1px solid var(--line-soft)}
 .contrib-logos .lg.txt{color:var(--ink);font-weight:600;font-size:.62rem}
 .affil{color:var(--ink-dim);font-size:.8rem;margin-top:8px}
 .advisor-mini{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
@@ -181,7 +209,7 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
 .progress{position:fixed;top:0;left:0;height:2px;background:var(--phos);box-shadow:var(--glow);z-index:6;transition:width .4s ease}
 .hud{position:fixed;bottom:20px;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,40px);pointer-events:none}
 .brandmini{font-family:var(--disp);font-weight:800;font-size:.95rem;color:var(--ink-dim);pointer-events:auto;display:inline-flex;align-items:center;gap:.28em}
-.brandmini .ai{color:var(--phos)}
+.brandmini .ai{color:transparent;background:linear-gradient(90deg,#a855f7,#4A8FC2);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:brandgrad 4s ease infinite}
 .nav{display:flex;align-items:center;gap:14px;pointer-events:auto}
 .dots{display:flex;gap:6px}
 .dot{width:7px;height:7px;border:1px solid var(--line);background:transparent;cursor:pointer;padding:0;transition:all .2s}
@@ -196,6 +224,8 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
   .stats3>div{border-right:none;border-bottom:1px solid var(--line-soft)}
   .split{grid-template-columns:1fr;gap:22px} .hint{display:none}
   .rev-rail{flex-direction:column} .rev-seg.one,.rev-seg.two{flex:none}
+  .task-grid{grid-template-columns:repeat(2,1fr)}
+  .cover-with-globe{grid-template-columns:1fr;text-align:center;gap:12px}.cover-with-globe .brand,.cover-with-globe .meta{justify-content:center}.cover-with-globe .statcap{text-align:center}.cover-population{min-height:220px}.cover-globe{width:210px;height:210px}.cover-globe-tag{bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.slide{transition:opacity .2s}}
 </style>
@@ -210,13 +240,19 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
 
   <!-- 0 · COVER -->
   <section class="slide active">
-    <div class="inner cover">
-      <div class="brand"><span class="brand-mark">▚</span><span class="brand-name">matr<span class="ai">AI</span>x<span class="tld">.ai</span></span></div>
-      <div class="tag">Agent Simulation for Evaluation</div>
-      <div class="bigstat"><span class="num" id="coverCount">0</span></div>
-      <div class="statcap">behaviors simulated &amp; scored</div>
-      <div class="sub">Evaluate AI agents against the full diversity of real users — before the world does.</div>
-      <div class="meta"><span><b>matraix.ai</b></span><span>info@matraix.ai</span><span>Seed · 2026</span></div>
+    <div class="inner cover cover-with-globe">
+      <div class="cover-copy">
+        <div class="brand"><span class="brand-mark">▚</span><span class="brand-name">matr<span class="ai">AI</span>x</span></div>
+        <div class="tag">Agent Simulation for Evaluation</div>
+        <div class="bigstat"><span class="num" id="coverCount">0</span></div>
+        <div class="statcap">behaviors simulated &amp; scored</div>
+        <div class="sub">Evaluate AI agents against the full diversity of real users — before the world does.</div>
+        <div class="meta"><span>info@matraix.ai</span><span>Seed · 2026</span></div>
+      </div>
+      <div class="cover-population" aria-hidden="true">
+        <canvas id="heroGlobe" class="cover-globe"></canvas>
+        <div class="cover-globe-tag"><i></i><span>Live population · <b id="hgCount">8,300,000,000</b> agents</span></div>
+      </div>
     </div>
   </section>
 
@@ -238,31 +274,41 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
     <div class="inner">
       <div class="eyebrow"><span class="tick">//</span> <span class="n">02</span> &nbsp;SOLUTION</div>
       <h2>We simulate users and <span class="hl">score every behavior.</span></h2>
-      <p class="lead">Populations of AI agent personas run your product across 1,000 dimensions.</p>
+      <p class="lead">Populations of AI agent personas run your product across 1,209 dimensions.</p>
       <div class="stats3" style="grid-template-columns:repeat(2,1fr)">
-        <div><b>1,000</b><span>persona dimensions</span></div>
+        <div><b>1,209</b><span>persona dimensions</span></div>
         <div><b>8,300,000,000</b><span>scored behaviors</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 3 · PRODUCT & REVENUE -->
+  <!-- 3 · APPLICATION TASKS -->
   <section class="slide">
     <div class="inner">
-      <div class="eyebrow"><span class="tick">//</span> <span class="n">03</span> &nbsp;PRODUCT &amp; REVENUE</div>
-      <h2>One product: <span class="hl">plAIground.</span></h2>
-      <div class="card product-only">
-        <div class="k">THE PRODUCT</div>
-        <h3>plAIground</h3>
-        <p>Run persona-driven user simulations, evaluate behavior, and generate structured simulation data in one interactive environment.</p>
-      </div>
-      <div class="rev-rail">
-        <div class="rev-seg one"><span class="rs-name">plAIground subscriptions</span><span class="rs-sub">Self-serve usage, enterprise deployments, and design-partner programs</span><span class="rs-arr">~$50M <em>est. ARR · 3-yr target</em></span></div>
+      <div class="eyebrow"><span class="tick">//</span> <span class="n">03</span> &nbsp;APPLICATION TASKS</div>
+      <h2>Four types of <span class="hl">user simulation tasks.</span></h2>
+      <div class="task-grid">
+        <article class="task-type">
+          <span class="type">Type 1</span><h3>Survey</h3>
+          <div class="task-preview survey-preview"><i style="--w:88%"></i><i style="--w:70%"></i><i style="--w:55%"></i><i style="--w:38%"></i></div>
+        </article>
+        <article class="task-type">
+          <span class="type">Type 2</span><h3>Chatbot</h3>
+          <div class="task-preview chat-preview"><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="task-type">
+          <span class="type">Type 3</span><h3>Web</h3>
+          <div class="task-preview web-preview"><i></i><i></i><i></i></div>
+        </article>
+        <article class="task-type">
+          <span class="type">Type 4</span><h3>App</h3>
+          <div class="task-preview app-preview"><div class="app-phone"><i></i><i></i><i></i></div></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 9 · MARKET -->
+  <!-- 4 · MARKET -->
   <section class="slide">
     <div class="inner">
       <div class="eyebrow"><span class="tick">//</span> <span class="n">04</span> &nbsp;MARKET</div>
@@ -279,7 +325,7 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
     </div>
   </section>
 
-  <!-- 6 · COMPETITION -->
+  <!-- 5 · COMPETITION -->
   <section class="slide">
     <div class="inner">
       <div class="eyebrow"><span class="tick">//</span> <span class="n">05</span> &nbsp;WHY WE WIN</div>
@@ -296,7 +342,7 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
     </div>
   </section>
 
-  <!-- 8 · TEAM & ADVISOR -->
+  <!-- 6 · TEAM & ADVISOR -->
   <section class="slide">
     <div class="inner">
       <div class="eyebrow"><span class="tick">//</span> <span class="n">06</span> &nbsp;TEAM</div>
@@ -327,16 +373,22 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
       <div class="contrib">
         <div class="contrib-h">Virtual-agent evaluation benchmark — contributors from</div>
         <div class="logos contrib-logos">
-          <span class="lg txt">Harvard</span><span class="lg txt">MIT</span><span class="lg txt">Stanford</span>
-          <span class="lg txt">CMU</span><span class="lg txt">Cornell</span><span class="lg txt">xAI</span>
-          <span class="lg txt">Anthropic</span><span class="lg txt">Google DeepMind</span><span class="lg txt">Google Research</span>
-          <span class="lg txt">Microsoft</span><span class="lg txt">Meta</span><span class="lg txt">+ more</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://harvard.edu" alt="" />Harvard</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://mit.edu" alt="" />MIT</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://stanford.edu" alt="" />Stanford</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://berkeley.edu" alt="" />UC Berkeley</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://cmu.edu" alt="" />Carnegie Mellon</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://google.com" alt="" />Google</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://deepmind.google" alt="" />Google DeepMind</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://microsoft.com" alt="" />Microsoft</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://meta.com" alt="" />Meta</span>
+          <span class="lg txt"><img src="https://www.google.com/s2/favicons?sz=64&amp;domain_url=https://amazon.com" alt="" />Amazon</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 10 · ASK -->
+  <!-- 7 · ASK -->
   <section class="slide">
     <div class="inner cover">
       <div class="eyebrow" style="justify-content:center"><span class="tick">//</span> <span class="n">07</span> &nbsp;THE ASK</div>
@@ -346,8 +398,20 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
         <span class="ag-link">≈</span>
         <div class="ag-wrap agent"><canvas class="dglobe" data-kind="agent"></canvas><span class="ag-cap">matrAIx</span></div>
       </div>
-      <p class="lead" style="margin:14px auto 0;text-align:center">Raising <strong>$5M seed</strong> to scale plAIground, expand to 1,000 dimensions, and convert design partners.</p>
+      <p class="lead" style="margin:14px auto 0;text-align:center">Raising <strong>$60M</strong> with a target close in <strong>August 2026</strong> to scale plAIground, expand to 1,000 dimensions, and convert design partners.</p>
       <div class="meta" style="margin-top:30px"><span>Request a demo →</span><span><b>info@matraix.ai</b></span><span>matraix.ai</span></div>
+    </div>
+  </section>
+
+  <!-- APPENDIX · DEMO -->
+  <section class="slide demo-slide">
+    <div class="inner">
+      <div class="eyebrow"><span class="tick">//</span> <span class="n" style="color:var(--amber)">APPENDIX</span> &nbsp;DEMO</div>
+      <h2>Demo.</h2>
+      <div class="demo-frame">
+        <iframe id="demoVideo" src="https://www.youtube.com/embed/0Cixex2k2Q8?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin=https%3A%2F%2Fmatraix.ai&amp;widget_referrer=https%3A%2F%2Fmatraix.ai%2Fdeck.html" title="matrAIx demo video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="demo-note">8-second preview · <a href="https://youtu.be/0Cixex2k2Q8" target="_blank" rel="noopener">open on YouTube ↗</a></div>
     </div>
   </section>
 
@@ -372,23 +436,23 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
   <section class="slide">
     <div class="inner">
       <div class="eyebrow"><span class="tick">//</span> <span class="n" style="color:var(--amber)">APPENDIX</span> &nbsp;USE OF FUNDS</div>
-      <h2>Use of funds — <span class="hl">$5M seed</span>.</h2>
+      <h2>Use of funds — <span class="hl">$60M</span>.</h2>
       <div class="fund">
         <div class="fund-row">
-          <div class="ft"><span class="nm">Team — full-time hires &amp; onboarding<small>engineering, research, GTM</small></span><span class="am">$2.2M <b>44%</b></span></div>
-          <div class="fund-track"><div class="fund-fill" style="width:44%"></div></div>
+          <div class="ft"><span class="nm">Software Development Engineers (SDE)<small>platform, infrastructure, simulation, and product engineering</small></span><span class="am">$21M <b>35%</b></span></div>
+          <div class="fund-track"><div class="fund-fill" style="width:35%"></div></div>
         </div>
         <div class="fund-row">
-          <div class="ft"><span class="nm">Compute — 8× H200 GPU rental<small>agent simulation &amp; inference, ~18-mo runway + burst</small></span><span class="am">$1.6M <b>32%</b></span></div>
-          <div class="fund-track"><div class="fund-fill" style="width:32%"></div></div>
+          <div class="ft"><span class="nm">Go-to-Market (GTM)<small>sales, partnerships, customer acquisition, and growth</small></span><span class="am">$15M <b>25%</b></span></div>
+          <div class="fund-track"><div class="fund-fill" style="width:25%"></div></div>
         </div>
         <div class="fund-row">
-          <div class="ft"><span class="nm">Customer discovery<small>design partners &amp; pilots</small></span><span class="am">$0.7M <b>14%</b></span></div>
-          <div class="fund-track"><div class="fund-fill" style="width:14%"></div></div>
+          <div class="ft"><span class="nm">Forward-Deployed Engineers (FDE)<small>enterprise integration, pilots, and customer deployment</small></span><span class="am">$15M <b>25%</b></span></div>
+          <div class="fund-track"><div class="fund-fill" style="width:25%"></div></div>
         </div>
         <div class="fund-row">
-          <div class="ft"><span class="nm">Buyer-intent &amp; GTM<small>pipeline to data &amp; eval buyers</small></span><span class="am">$0.5M <b>10%</b></span></div>
-          <div class="fund-track"><div class="fund-fill" style="width:10%"></div></div>
+          <div class="ft"><span class="nm">Data Scientists<small>persona data, evaluation science, and model analytics</small></span><span class="am">$9M <b>15%</b></span></div>
+          <div class="fund-track"><div class="fund-fill" style="width:15%"></div></div>
         </div>
       </div>
     </div>
@@ -411,7 +475,7 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
 </div>
 
 <div class="hud">
-  <a class="brandmini" href="index.html"><span class="brand-mark">▚</span><span class="brand-name">matr<span class="ai">AI</span>x<span class="tld">.ai</span></span></a>
+  <a class="brandmini" href="index.html"><span class="brand-mark">▚</span><span class="brand-name">matr<span class="ai">AI</span>x</span></a>
   <div class="nav">
     <button class="arrow" id="prev" aria-label="Previous">←</button>
     <div class="dots" id="dots"></div>
@@ -420,11 +484,16 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+<script src="js/home.js?v=55"></script>
 <script>
 (function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var dotsEl=document.getElementById('dots'), counter=document.getElementById('counter'), progress=document.getElementById('progress');
   var i=0, n=slides.length, nf=new Intl.NumberFormat('en-US');
+  var demoVideo=document.getElementById('demoVideo'), demoTimer;
 
   slides.forEach(function(_,k){
     var d=document.createElement('button'); d.className='dot'+(k===0?' on':'');
@@ -441,8 +510,28 @@ table.t td.y{color:var(--phos);font-weight:700} table.t td.n{color:var(--ink-dim
     dots.forEach(function(d,x){d.classList.toggle('on',x===i);});
     counter.textContent=pad(i+1)+' / '+pad(n);
     progress.style.width=((i+1)/n*100)+'%';
+    syncDemo();
     if(i===0) countUp();
   }
+  function demoCommand(func,args){
+    if(!demoVideo||!demoVideo.contentWindow)return;
+    demoVideo.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}), '*');
+  }
+  function syncDemo(){
+    clearTimeout(demoTimer);
+    if(!demoVideo)return;
+    if(slides[i].classList.contains('demo-slide')){
+      demoCommand('mute');
+      demoCommand('seekTo',[0,true]);
+      demoCommand('playVideo');
+      demoTimer=setTimeout(function(){demoCommand('pauseVideo');},8000);
+    }else{
+      demoCommand('pauseVideo');
+    }
+  }
+  demoVideo&&demoVideo.addEventListener('load',function(){
+    if(slides[i].classList.contains('demo-slide'))setTimeout(syncDemo,150);
+  });
   function next(){go(i+1);} function prev(){go(i-1);}
 
   document.getElementById('next').addEventListener('click',next);
